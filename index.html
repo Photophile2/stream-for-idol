@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>YouTube Multi-Stream Tool</title>
+    <style>
+        body { font-family: sans-serif; background-color: #1a1a1a; color: white; text-align: center; }
+        .grid-container {
+            display: grid;
+            /* Tự động điều chỉnh số cột dựa trên kích thước màn hình */
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            padding: 20px;
+        }
+        .video-box { background: #333; border-radius: 8px; padding: 10px; }
+        iframe { width: 100%; aspect-ratio: 16/9; border: none; border-radius: 4px; }
+        .controls { margin-top: 20px; padding: 20px; background: #c4302b; }
+        select, button { padding: 10px; border-radius: 5px; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="controls">
+        <h2>HỆ THỐNG STREAM IDOL</h2>
+        <select id="songSelect">
+            <option value="XBLSmeKkpG8W_Dbg">Bài hát A (MV Chính thức)</option>
+            <option value="KKFYogIlaYZIpZcS">Bài hát B (Performance Ver)</option>
+        </select>
+        <button onclick="startStream(8)">Stream 8 Cửa sổ</button>
+        <button onclick="startStream(16)">Stream 16 Cửa sổ</button>
+    </div>
+
+    <div id="streamGrid" class="grid-container">
+        <!-- Các video sẽ hiện ra ở đây -->
+    </div>
+
+    <script>
+        function startStream(count) {
+            const grid = document.getElementById('streamGrid');
+            const videoId = document.getElementById('songSelect').value;
+            grid.innerHTML = ''; // Xóa các video cũ
+
+            for (let i = 0; i < count; i++) {
+                const box = document.createElement('div');
+                box.className = 'video-box';
+                // Sử dụng tham số enablejsapi=1 và autoplay=1 để tối ưu stream
+                box.innerHTML = `<iframe src="https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&enablejsapi=1"></iframe>`;
+                grid.appendChild(box);
+            }
+        }
+    </script>
+</body>
+</html>
